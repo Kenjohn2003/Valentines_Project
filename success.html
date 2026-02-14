@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>You Said Yes! 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="success-page">
+  <div class="hearts-bg"></div>
+  <div class="flowers-bg" aria-hidden="true"></div>
+
+  <!-- Confetti on load -->
+  <div class="confetti" id="confetti"></div>
+
+  <main class="success-content invitation-card">
+    <h1>You Said Yes! 💖</h1>
+
+    <div class="couple-frame slideshow-frame">
+      <!-- Slideshow: add photos to images/ folder and list paths in script -->
+      <div class="slideshow" id="slideshow">
+        <img class="slideshow-img" src="" alt="Us together" style="display:none">
+        <div class="couple-placeholder slideshow-placeholder">💑</div>
+      </div>
+    </div>
+
+    <div class="sweet-message">
+      <p><strong>I knew you would say yes!</strong> 😊</p>
+      <p>From this moment on, every Valentine's Day will be ours. You're not just my girlfriend — you're my best friend, my partner, and the love of my life. Thank you for choosing me. Here's to many more adventures, laughs, and love-filled moments together. 💕</p>
+      <p>Happy Valentine's Day, my love! 🌹</p>
+    </div>
+  </main>
+
+  <script>
+    // Slideshow: add your image filenames from the images/ folder
+    const imagePaths = ['images/slide1.jfif', 'images/slide2.jfif', 'images/slide3.jfif', 'images/slide4.jfif', 'images/slide5.jfif'];
+    const slideshowEl = document.getElementById('slideshow');
+    const imgEl = slideshowEl.querySelector('.slideshow-img');
+    const placeholderEl = slideshowEl.querySelector('.slideshow-placeholder');
+
+    const validImages = [];
+    let firstLoaded = false;
+    imagePaths.forEach((path) => {
+      const img = new Image();
+      img.onload = () => {
+        validImages.push(path);
+        if (!firstLoaded) {
+          firstLoaded = true;
+          imgEl.src = path;
+          imgEl.style.display = 'block';
+          imgEl.classList.add('active');
+          placeholderEl.style.display = 'none';
+        }
+      };
+      img.onerror = () => {};
+      img.src = path;
+    });
+
+    let slideIndex = 0;
+    setInterval(() => {
+      if (validImages.length === 0) return;
+      slideIndex = (slideIndex + 1) % validImages.length;
+      imgEl.classList.remove('active');
+      setTimeout(() => {
+        imgEl.src = validImages[slideIndex];
+        imgEl.classList.add('active');
+      }, 400);
+    }, 4000);
+
+    // Generate growing/pop-up background flowers
+    const flowerChars = ['🌸', '🌷', '🌹', '💐', '🌺', '🌻'];
+    const flowersEl = document.querySelector('.flowers-bg');
+    const spawnFlower = () => {
+      const flower = document.createElement('span');
+      flower.className = 'flower flower-grow';
+      flower.textContent = flowerChars[Math.floor(Math.random() * flowerChars.length)];
+      flower.style.left = Math.random() * 100 + '%';
+      flower.style.top = (85 + Math.random() * 15) + '%';
+      flower.style.fontSize = (1.5 + Math.random() * 2) + 'rem';
+      flower.style.opacity = 0.2 + Math.random() * 0.35;
+      flower.style.animationDuration = (2 + Math.random() * 2) + 's';
+      flower.style.animationDelay = Math.random() * 0.5 + 's';
+      flowersEl.appendChild(flower);
+      setTimeout(() => flower.remove(), 10000);
+    };
+    for (let i = 0; i < 8; i++) setTimeout(spawnFlower, i * 800);
+    setInterval(spawnFlower, 2500);
+
+    // Create confetti particles
+    const confettiEl = document.getElementById('confetti');
+    for (let i = 0; i < 50; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * 100 + 'vw';
+      particle.style.animationDelay = Math.random() * 2 + 's';
+      particle.style.animationDuration = (2 + Math.random() * 2) + 's';
+      confettiEl.appendChild(particle);
+    }
+    // Remove confetti after animation
+    setTimeout(() => confettiEl.remove(), 5000);
+  </script>
+</body>
+</html>
